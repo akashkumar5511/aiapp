@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: aiapp
+  labels:
+    app.kubernetes.io/name: aiapp
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: credit-monitoring.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: aiapp
+                port:
+                  name: http

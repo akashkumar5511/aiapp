@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: aiapp
+  labels:
+    app.kubernetes.io/name: aiapp
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: aiapp
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
